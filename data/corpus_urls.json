@@ -1,0 +1,161 @@
+{
+  "amc": "HDFC Mutual Fund",
+  "amc_url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+  "base_url": "https://groww.in/mutual-funds",
+  "total_count": 17,
+  "entries": [
+    {
+      "id": 1,
+      "type": "scheme",
+      "name": "HDFC Mid Cap Fund Direct Growth",
+      "slug": "hdfc-mid-cap-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Mid Cap"
+    },
+    {
+      "id": 2,
+      "type": "scheme",
+      "name": "HDFC Large and Mid Cap Fund Direct Growth",
+      "slug": "hdfc-large-and-mid-cap-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-large-and-mid-cap-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Large & Mid Cap"
+    },
+    {
+      "id": 3,
+      "type": "scheme",
+      "name": "HDFC Small Cap Fund Direct Growth",
+      "slug": "hdfc-small-cap-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-small-cap-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Small Cap"
+    },
+    {
+      "id": 4,
+      "type": "scheme",
+      "name": "HDFC Large Cap Fund Direct Growth",
+      "slug": "hdfc-large-cap-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Large Cap"
+    },
+    {
+      "id": 5,
+      "type": "scheme",
+      "name": "HDFC Flexi Cap Direct Plan Growth",
+      "slug": "hdfc-equity-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Flexi Cap"
+    },
+    {
+      "id": 6,
+      "type": "scheme",
+      "name": "HDFC Nifty Smallcap 250 Index Fund Direct Growth",
+      "slug": "hdfc-nifty-smallcap-250-index-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-nifty-smallcap-250-index-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Index"
+    },
+    {
+      "id": 7,
+      "type": "scheme",
+      "name": "HDFC Housing Opportunities Fund Direct Growth",
+      "slug": "hdfc-housing-opportunities-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-housing-opportunities-fund-direct-growth",
+      "category": "Equity",
+      "sub_category": "Thematic"
+    },
+    {
+      "id": 8,
+      "type": "scheme",
+      "name": "HDFC Equity Savings Fund Direct Growth",
+      "slug": "hdfc-equity-savings-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-equity-savings-fund-direct-growth",
+      "category": "Hybrid",
+      "sub_category": "Equity Savings"
+    },
+    {
+      "id": 9,
+      "type": "scheme",
+      "name": "HDFC Arbitrage Fund Direct Growth",
+      "slug": "hdfc-arbitrage-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-arbitrage-fund-direct-growth",
+      "category": "Hybrid",
+      "sub_category": "Arbitrage"
+    },
+    {
+      "id": 10,
+      "type": "scheme",
+      "name": "HDFC Monthly Income Plan — Long Term Plan Direct Growth",
+      "slug": "hdfc-monthly-i-come-plan-long-term-plan-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-monthly-i-come-plan-long-term-plan-direct-growth",
+      "category": "Hybrid",
+      "sub_category": "Monthly Income Plan"
+    },
+    {
+      "id": 11,
+      "type": "scheme",
+      "name": "HDFC Liquid Fund Direct Growth",
+      "slug": "hdfc-liquid-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-liquid-fund-direct-growth",
+      "category": "Debt",
+      "sub_category": "Liquid"
+    },
+    {
+      "id": 12,
+      "type": "scheme",
+      "name": "HDFC Money Market Fund Direct Growth",
+      "slug": "hdfc-money-market-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-money-market-fund-direct-growth",
+      "category": "Debt",
+      "sub_category": "Money Market"
+    },
+    {
+      "id": 13,
+      "type": "scheme",
+      "name": "HDFC Ultra Short Term Fund Direct Growth",
+      "slug": "hdfc-ultra-short-term-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-ultra-short-term-fund-direct-growth",
+      "category": "Debt",
+      "sub_category": "Ultra Short Duration"
+    },
+    {
+      "id": 14,
+      "type": "scheme",
+      "name": "HDFC Banking and PSU Debt Fund Direct Growth",
+      "slug": "hdfc-banking-and-psu-debt-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-banking-and-psu-debt-fund-direct-growth",
+      "category": "Debt",
+      "sub_category": "Banking & PSU"
+    },
+    {
+      "id": 15,
+      "type": "scheme",
+      "name": "HDFC Income Fund Direct Growth",
+      "slug": "hdfc-i-come-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-i-come-fund-direct-growth",
+      "category": "Debt",
+      "sub_category": "Income"
+    },
+    {
+      "id": 16,
+      "type": "scheme",
+      "name": "HDFC Overnight Fund Direct Growth",
+      "slug": "hdfc-overnight-fund-direct-growth",
+      "url": "https://groww.in/mutual-funds/hdfc-overnight-fund-direct-growth",
+      "category": "Debt",
+      "sub_category": "Overnight"
+    },
+    {
+      "id": 17,
+      "type": "amc",
+      "name": "HDFC Mutual Fund (AMC)",
+      "slug": "hdfc-mutual-funds",
+      "url": "https://groww.in/mutual-funds/amc/hdfc-mutual-funds",
+      "category": "AMC",
+      "sub_category": "Overview"
+    }
+  ]
+}

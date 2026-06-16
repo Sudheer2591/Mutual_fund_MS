@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HDFC Mutual Fund FAQ Assistant</title>
+  <link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">HDFC Mutual Fund Assistant</div>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#schemes">Schemes</a>
+        <a href="#nav">NAV</a>
+        <a href="#calculators">Calculators</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" aria-label="Search" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" aria-label="Help" title="Help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 015 0c0 2-2.5 2-2.5 4"/><circle cx="12" cy="17" r="0.5" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="disclaimer-banner" role="note" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+    </svg>
+    Facts-only. No investment advice.
+  </div>
+
+  <main class="shell">
+    <div class="chat-card">
+      <header class="card-header">
+        <h1>HDFC Mutual Fund FAQ Assistant</h1>
+        <p>
+          Get precise, fact-based answers about HDFC Mutual Fund schemes, fund metrics,
+          and AMC details — grounded in published Groww source data, not personalised guidance.
+        </p>
+        <div class="trust-badges">
+          <span class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+            Source-backed
+          </span>
+          <span class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/>
+            </svg>
+            16 schemes
+          </span>
+          <span class="badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4v5h5M20 20v-5h-5"/><path d="M20 9A8 8 0 006.34 6.34M4 15a8 8 0 0013.66 2.66"/>
+            </svg>
+            Updated daily
+          </span>
+        </div>
+      </header>
+
+      <p class="examples-label">Try an example</p>
+      <section class="examples" aria-label="Example questions">
+        <button type="button" class="example-btn" data-question="What is the expense ratio of HDFC Overnight Fund Direct Growth?">
+          Expense ratio — HDFC Overnight
+        </button>
+        <button type="button" class="example-btn" data-question="Who manages HDFC Mid Cap Fund Direct Growth?">
+          Fund manager — HDFC Mid Cap
+        </button>
+        <button type="button" class="example-btn" data-question="What is the exit load on HDFC Liquid Fund Direct Growth?">
+          Exit load — HDFC Liquid
+        </button>
+      </section>
+
+      <div id="chat-log" class="chat-log" aria-live="polite" aria-relevant="additions"></div>
+
+      <div class="composer-wrap">
+        <form id="chat-form" class="composer">
+          <textarea
+            id="question-input"
+            name="question"
+            rows="2"
+            maxlength="1000"
+            placeholder="Ask a factual question about an HDFC scheme…"
+            aria-label="Your question"
+            required
+          ></textarea>
+          <button type="submit" id="send-btn">
+            Ask
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </button>
+        </form>
+        <div class="composer-hint">
+          <span id="status" class="status" aria-live="polite"></span>
+          <span>Max 1000 characters</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    No personal data stored · Powered by source retrieval
+  </footer>
+
+  <script>
+    (function () {
+      const chatLog = document.getElementById("chat-log");
+      const form = document.getElementById("chat-form");
+      const input = document.getElementById("question-input");
+      const sendBtn = document.getElementById("send-btn");
+      const statusEl = document.getElementById("status");
+
+      const BOT_ICON =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+        '<rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a3 3 0 016 0v2"/>' +
+        '<circle cx="9" cy="13" r="1" fill="currentColor"/><circle cx="15" cy="13" r="1" fill="currentColor"/>' +
+        '</svg>';
+
+      const WARN_ICON =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+        '<path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>' +
+        '</svg>';
+
+      const EXTERNAL_ICON =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
+        '<path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/>' +
+        '<path d="M15 3h6v6M10 14L21 3"/>' +
+        '</svg>';
+
+      function appendMessage(role, html) {
+        const div = document.createElement("div");
+        div.className = "message " + role;
+        div.innerHTML = html;
+        chatLog.appendChild(div);
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }
+
+      function escapeHtml(text) {
+        return text
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function splitAnswerAndFooter(answer) {
+        const marker = "Last updated from sources:";
+        const idx = answer.indexOf(marker);
+        if (idx === -1) {
+          return { body: answer.trim(), footer: "" };
+        }
+        return {
+          body: answer.slice(0, idx).trim(),
+          footer: answer.slice(idx).trim(),
+        };
+      }
+
+      function assistantHead(label, variant) {
+        const avatarClass = variant === "warning" ? "avatar warning" : "avatar";
+        const icon = variant === "warning" ? WARN_ICON : BOT_ICON;
+        return (
+          '<div class="message-head">' +
+          '<span class="' + avatarClass + '">' + icon + '</span>' +
+          '<span class="label">' + escapeHtml(label) + '</span>' +
+          '</div>'
+        );
+      }
+
+      function renderAssistantMessage(data) {
+        const { body, footer } = splitAnswerAndFooter(data.answer);
+        const type = data.type || "answer";
+        let roleClass = "assistant";
+        let headLabel = "Assistant";
+        let headVariant = "bot";
+
+        if (type === "refusal" || type === "pii_block") {
+          roleClass = "assistant refusal";
+          headLabel = type === "pii_block" ? "Privacy notice" : "Compliance notice";
+          headVariant = "warning";
+        } else if (type === "error") {
+          roleClass = "assistant error";
+          headLabel = "Assistant";
+        } else if (type === "not_found") {
+          roleClass = "assistant refusal";
+          headLabel = "Assistant";
+          headVariant = "warning";
+        }
+
+        let metaHtml = "";
+        const metaParts = [];
+
+        if (data.source_url) {
+          const sourceLabel = data.source_url.indexOf("groww.in") !== -1
+            ? "View source on Groww"
+            : "View educational resource";
+          metaParts.push(
+            '<a class="source-link" href="' + escapeHtml(data.source_url) + '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(sourceLabel) + EXTERNAL_ICON + '</a>'
+          );
+        }
+
+        const footerText = footer || (data.last_updated
+          ? "Last updated from sources: " + escapeHtml(data.last_updated)
+          : "");
+
+        if (footerText) {
+          metaParts.push('<span class="meta-date">' + escapeHtml(footerText) + '</span>');
+        }
+
+        if (metaParts.length) {
+          metaHtml = '<div class="meta">' + metaParts.join("") + '</div>';
+        }
+
+        appendMessage(
+          roleClass,
+          assistantHead(headLabel, headVariant) +
+          '<div class="body">' + escapeHtml(body) + '</div>' +
+          metaHtml
+        );
+      }
+
+      async function submitQuestion(question) {
+        const trimmed = question.trim();
+        if (!trimmed) return;
+
+        appendMessage(
+          "user",
+          '<div class="body">' + escapeHtml(trimmed) + '</div>'
+        );
+
+        input.value = "";
+        sendBtn.disabled = true;
+        statusEl.textContent = "Searching sources…";
+        statusEl.classList.add("loading");
+
+        try {
+          const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question: trimmed }),
+          });
+
+          const payload = await response.json().catch(function () {
+            return null;
+          });
+
+          if (!response.ok) {
+            const detail = payload && payload.detail
+              ? (typeof payload.detail === "string"
+                  ? payload.detail
+                  : JSON.stringify(payload.detail))
+              : "Request failed (" + response.status + ").";
+            renderAssistantMessage({ answer: detail, type: "error" });
+            return;
+          }
+
+          renderAssistantMessage(payload);
+        } catch (err) {
+          renderAssistantMessage({
+            answer: "Unable to reach the server. Please try again.",
+            type: "error",
+          });
+        } finally {
+          sendBtn.disabled = false;
+          statusEl.textContent = "";
+          statusEl.classList.remove("loading");
+          input.focus();
+        }
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        submitQuestion(input.value);
+      });
+
+      document.querySelectorAll(".example-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const question = btn.getAttribute("data-question") || "";
+          input.value = question;
+          input.focus();
+        });
+      });
+
+      appendMessage(
+        "assistant",
+        assistantHead("Assistant", "bot") +
+        '<div class="body">Welcome! I answer factual questions about HDFC mutual fund schemes using Groww source data. ' +
+        'Try an example above or type your own question. I cannot provide investment advice, comparisons, or performance opinions.</div>'
+      );
+    })();
+  </script>
+</body>
+</html>

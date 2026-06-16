@@ -1,0 +1,13 @@
+[run]
+source = app, ingestion
+omit =
+    */tests/*
+    */__init__.py
+
+[report]
+exclude_lines =
+    pragma: no cover
+    if TYPE_CHECKING:
+    raise NotImplementedError
+fail_under = 79.9
+show_missing = True

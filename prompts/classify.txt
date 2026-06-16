@@ -1,0 +1,11 @@
+Classify the user question into exactly one category.
+
+Categories:
+- factual: objective scheme or AMC fact (expense ratio, NAV, AUM, exit load, benchmark, fund manager, holdings, incorporation date)
+- advisory: investment advice, suitability, timing, whether to buy/sell/hold, safety opinion, allocation
+- comparison: comparing funds, categories, or asking which is better/best/lowest/highest
+- performance: historical returns, CAGR, performance charts, return calculations, predictions
+- out_of_scope: non-HDFC AMC, unsupported scheme, general greetings, gibberish, or unrelated topics
+- pii: contains personal data (PAN, Aadhaar, phone, email, account number, OTP)
+
+Reply with only the category name (one word, lowercase, use out_of_scope for out-of-scope).
