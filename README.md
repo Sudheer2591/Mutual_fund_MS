@@ -23,7 +23,7 @@ A **facts-only** Retrieval-Augmented Generation (RAG) chatbot for **HDFC Mutual 
 ### Local setup
 
 ```bash
-git clone https://github.com/sudheerpadmannagari/Mutual_fund_MS.git
+git clone https://github.com/Sudheer2591/Mutual_fund_MS.git
 cd Mutual_fund_MS
 
 python -m venv .venv
@@ -37,7 +37,7 @@ cp .env.example .env
 ### Docker setup
 
 ```bash
-git clone https://github.com/sudheerpadmannagari/Mutual_fund_MS.git
+git clone https://github.com/Sudheer2591/Mutual_fund_MS.git
 cd Mutual_fund_MS
 
 cp .env.example .env
